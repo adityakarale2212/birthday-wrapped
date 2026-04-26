@@ -1,0 +1,297 @@
+/* =========================================
+   Reset & Base Styles
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #000000;
+    color: white;
+    overflow: hidden; 
+}
+
+/* =========================================
+   Scroll Snap Setup (JS Controlled)
+========================================= */
+.scroll-container {
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    /* Buttery smooth 1-second transition */
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.slide {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* Left aligned layout feels more Spotify */
+    text-align: left;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.content {
+    z-index: 2;
+    max-width: 800px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    /* Very elastic custom bounce for popping in! */
+    transition: opacity 0.8s ease-out, transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.slide.is-visible .content {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================================
+   Global Noise Overlay
+========================================= */
+.noise-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    pointer-events: none;
+    z-index: 5; /* Above background but below content */
+    opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+/* =========================================
+   Vibey Animated Video Themes
+========================================= */
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.theme-dreamy-pink {
+    background: linear-gradient(-45deg, #FF6B00, #ff2a5f, #ff7e00, #ff0080);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #000000;
+}
+.theme-dreamy-pink .main-heading { color: #000000; }
+.theme-dreamy-pink .sub-heading { color: #000000; animation: none; }
+.theme-dreamy-pink .gradient-text { background: none; color: #000000; -webkit-text-fill-color: #000000; }
+
+.theme-deep-violet {
+    background: linear-gradient(-45deg, #4A148C, #1a0033, #6c23ff, #0a001a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+.theme-deep-violet .stat-value { color: #D7FF00; -webkit-text-fill-color: #D7FF00; } /* Electric Lime text */
+.theme-deep-violet .stat-title { color: #FFFFFF; }
+
+.theme-neon-midnight {
+    background: linear-gradient(-45deg, #000000, #111111, #001a33, #1a001a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+.theme-neon-midnight .stat-value { color: #FF0080; -webkit-text-fill-color: #FF0080; } /* Vibrant Pink */
+
+.theme-celebration {
+    background: linear-gradient(-45deg, #191414, #333333, #191414, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    align-items: center; /* Center the last slide */
+    text-align: center;
+}
+.theme-celebration .main-heading { color: #D7FF00; text-shadow: none; }
+
+/* =========================================
+   Typography & Mobile First
+========================================= */
+.pre-heading {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+/* Massive, chunky headers */
+.main-heading {
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+}
+
+.sub-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    min-height: 2.5rem;
+}
+
+/* Loud numbers */
+.stat-value {
+    font-size: 6.5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+.message {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Button */
+.action-button {
+    margin-top: 3rem;
+    padding: 1.5rem 3.5rem;
+    font-size: 1.5rem;
+    font-family: inherit;
+    font-weight: 900;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 100px;
+    background: #D7FF00;
+    color: #000;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+.action-button.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.action-button:hover {
+    transform: scale(1.05);
+    background: #FF0080;
+    color: white;
+}
+.hidden { display: none; }
+
+/* Responsive Scaling */
+@media (max-width: 480px) {
+    .main-heading { font-size: 4rem; }
+    .stat-value { font-size: 4.5rem; }
+    .stat-title { font-size: 1.6rem; }
+    .slide { padding: 2rem; }
+}
+
+/* =========================================
+   Animations (Typewriter & Pop Up)
+========================================= */
+.typewriter-cursor {
+    border-right: 0.15em solid inherit;
+    animation: blink-caret .75s step-end infinite;
+}
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: currentColor; }
+}
+
+.show-stat {
+    animation: popIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.9) translateY(40px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* =========================================
+   Antigravity Effect (Ambient Float)
+========================================= */
+.antigravity-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.antigravity-item {
+    position: absolute;
+    opacity: 0.6; /* More visible since they are accents */
+    animation: antigravityAmbient linear infinite alternate;
+}
+
+@keyframes antigravityAmbient {
+    0% { transform: translate(0px, 0px) rotate(0deg) scale(0.95); }
+    50% { transform: translate(15px, -15px) rotate(15deg) scale(1.05); }
+    100% { transform: translate(-10px, 20px) rotate(-10deg) scale(0.95); }
+}
+
+/* =========================================
+   Start Overlay
+========================================= */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease-out, visibility 0.8s;
+}
+.overlay.hidden-overlay {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* =========================================
+   Gift Photo Polaroid
+========================================= */
+.gift-container {
+    margin-top: 2rem;
+    width: 300px;
+    max-width: 90vw;
+    border-radius: 4px;
+    padding: 12px;
+    padding-bottom: 40px; /* Polaroid bottom lip */
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    /* Set initial state for pop in */
+    opacity: 0;
+    transform: translateY(60px) scale(0.9) rotate(-3deg); 
+}
+
+.gift-container.hidden {
+    display: none;
+}
+
+.gift-container.show {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-3deg);
+}
+
+.gift-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+    object-fit: cover;
+    display: block;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wrapped</title>
+    <!-- Modern Google Font: Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <!-- To use your own music, place it in the assets folder and uncomment the next line -->
+        <!-- <source src="./assets/your-song.mp3" type="audio/mpeg"> -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Start Overlay to bypass browser autoplay restrictions -->
+    <div id="start-overlay" class="overlay theme-deep-violet">
+        <h1 class="main-heading" style="color: white">Ready?</h1>
+        <button id="startBtn" class="action-button show">Start Experience</button>
+    </div>
+
+    <!-- Antigravity Background Elements -->
+    <div class="antigravity-container" aria-hidden="true" id="antigravityContainer">
+        <!-- Emojis will be dynamically injected here in JS -->
+    </div>
+
+    <!-- Global Noise Grain Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- Scroll Wrapping Container -->
+    <main class="scroll-container">
+
+        <!-- Slide 1: Welcome -->
+        <section class="slide theme-dreamy-pink" id="slide1">
+            <div class="content">
+                <h2 class="pre-heading">Your Year in Review</h2>
+                <h1 class="main-heading gradient-text">Happy Birthday!</h1>
+                <p class="sub-heading">Swipe up to see your stats &rarr;</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: Stat 1 -->
+        <section class="slide theme-deep-violet" id="slide2">
+            <div class="content">
+                <h2 class="stat-title typewriter" data-text="known you for "></h2>
+                <h1 class="stat-value text-pop-up" style="opacity: 0;">Almost Ten years.</h1>
+            </div>
+        </section>
+
+        <!-- Slide 3: Stat 2 -->
+        <section class="slide theme-neon-midnight" id="slide3">
+            <div class="content">
+                <h2 class="stat-title typewriter" data-text="ciggy`s smoked together:"></h2>
+                <h1 class="stat-value text-pop-up" style="opacity: 0;">3,221 ☕</h1>
+            </div>
+        </section>
+
+        <!-- Slide 4: Stat 3 -->
+        <section class="slide theme-dreamy-pink" id="slide4">
+            <div class="content">
+                <h2 class="stat-title typewriter" data-text="DRINKS SHARED:"></h2>
+                <h1 class="stat-value text-pop-up" style="opacity: 0;">231 🥂</h1>
+            </div>
+        </section>
+
+        <!-- Slide 5: Final / Confetti -->
+        <section class="slide theme-celebration" id="slide-final">
+            <div class="content">
+                <h1 class="main-heading glow-text">Cheers to another year! 🥂</h1>
+                <p class="message" style="opacity:0">Keep being amazing.</p>
+                <p class="message" style="opacity:0">YOU A UNC NOW 👴. HAPPY 20 </p>
+                <p class="message" style="opacity:0">ALL THIS FOR MARZBAN KA FLAT🏠.</p>
+                <button id="giftBtn" class="action-button hidden">Open Your Gift</button>
+
+                <!-- The Gift Photo (Revealed on click) -->
+                <div id="giftContainer" class="hidden gift-container">
+                    <!-- CHANGE THIS src="..." TO YOUR FRIEND'S PHOTO LINK or LOCAL ./assets FILE -->
+                    <img src="./assets/friend.jpeg" alt="Surprise Photo">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Canvas Confetti Library from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./src/main.js"></script>
+</body>
+
+</html>
